@@ -7,7 +7,6 @@ public abstract class Estudiante {
     protected double notaDesarrollo;
     protected double notaMatematica;
 
-    // Constructor
     public Estudiante(String codigo, String nombre, double notaDesarrollo, double notaMatematica) {
         this.codigo = codigo;
         this.nombre = nombre;
@@ -15,15 +14,18 @@ public abstract class Estudiante {
         this.notaMatematica = notaMatematica;
     }
 
-    // Metodo abstracto (cada tipo de estudiante lo define)
+    // POLIMORFISMO
     public abstract double calcularNotaDefinitiva();
 
-    // Metodo comun (usa polimorfismo internamente)
+    // SOBRECARGA
+    public double calcularNotaDefinitiva(double pesoDesarrollo, double pesoMatematica) {
+        return (notaDesarrollo * pesoDesarrollo) + (notaMatematica * pesoMatematica);
+    }
+
     public boolean aprueba() {
         return calcularNotaDefinitiva() >= 3.5;
     }
 
-    // Incremento con validacion
     public void incrementarNotaDesarrollo(double incremento) {
         if (notaDesarrollo + incremento > 5.0) {
             notaDesarrollo = 5.0;
@@ -32,7 +34,6 @@ public abstract class Estudiante {
         }
     }
 
-    // Metodo opcional para mostrar tipo de estudiante
     public String getTipo() {
         return this.getClass().getSimpleName();
     }
